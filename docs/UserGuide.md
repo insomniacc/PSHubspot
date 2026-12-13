@@ -387,7 +387,3 @@ These come from HubSpot, not from the module. The commands are built from HubSpo
 - `Set-HubSpotDataSource`: HubSpot requires the data source's name when changing a JSON data source's columns or records, although the spec marks it optional, so `-Name` is mandatory there.
 - `Set-HubSpotFile -IsUsableInContent $false` has no effect: HubSpot keeps `isUsableInContent` true.
 - Price book items: prices are sent as strings (the spec says numbers), and setting an item's `status` to inactive fails, so the commands don't send it. Items can only be changed while their price book is inactive.
-
-# Function Documentation
-
-Every command has help with examples: `Get-Help Get-HubSpotContact -Full`, or see [docs/functions](functions).
