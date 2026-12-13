@@ -1,11 +1,7 @@
 name: PesterTests
 
+# Runs only when the release workflow calls it, i.e when a pull request is merged into main, so nothing is published untested
 on:
-  push:
-    branches: [next]
-  pull_request:
-    branches: [main]
-  # Called by the release workflow, so nothing is published untested
   workflow_call:
 
 jobs:
