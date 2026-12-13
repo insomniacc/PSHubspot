@@ -25,7 +25,7 @@ OAuth apps only, like the other email template APIs.
 
 ### EXAMPLE 1
 ```powershell
-Nice to meet you.</p>'
+New-HubSpotEmailTemplate -Name 'Intro' -Subject 'Hello {{contact.firstname}}' -Body 'Nice to meet you.'
 ```
 
 ## PARAMETERS

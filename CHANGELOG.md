@@ -73,5 +73,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A POST that gets a 502 or 504 is no longer retried, so a request HubSpot already processed (e.g a batch create) is not sent twice.
 - `-Wait` on `Expand-HubSpotSourceCodeArchive`, `Import-HubSpotFile` and `Set-HubSpotFileFolder` polled forever when the start or status call failed. It now stops after writing the error.
 - `Get-HubSpotOAuthToken` and `Revoke-HubSpotOAuthToken` work with the token and app credentials as parameters without `Set-HubSpotAuth`, and `Get-HubSpotOAuthToken` renews the session's token before checking it.
+- `New-HubSpotEmailTemplate`'s help example showed only `Nice to meet you.</p>'`, as PowerShell's help drops the text before an HTML tag in an example. It uses a plain text body now.
 
 [1.0.0]: https://github.com/insomniacc/PSHubspot/releases/tag/v1.0.0
