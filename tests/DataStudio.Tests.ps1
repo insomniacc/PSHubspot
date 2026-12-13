@@ -7,7 +7,7 @@ InModuleScope PSHubSpot { Describe 'Data Studio' {
     }
 
     It 'Creates a file data source with its columns in order' {
-        New-HubSpotDataSource -File ([System.IO.FileInfo]'C:\data.csv') -Column ([ordered]@{ b = 'STRING'; a = 'INTEGER' }) | Out-Null
+        New-HubSpotDataSource -File ([System.IO.FileInfo](Join-Path $TestDrive 'data.csv')) -Column ([ordered]@{ b = 'STRING'; a = 'INTEGER' }) | Out-Null
         Should -Invoke Invoke-HubSpotRestMethod -ParameterFilter { $Uri -eq 'data-studio/data-source/2026-09' -and $Form.file.Name -eq 'data.csv' -and $Form.request.datasourceType -eq 'FILE' -and $Form.request.config.file.columns[0].name -eq 'b' -and -not $Form.request.ContainsKey('datasourceName') }
     }
 
@@ -19,7 +19,7 @@ InModuleScope PSHubSpot { Describe 'Data Studio' {
     It 'Renames, or uploads a file without a request' {
         Set-HubSpotDataSource -Id 1 -Name n | Out-Null
         Should -Invoke Invoke-HubSpotRestMethod -ParameterFilter { $Method -eq 'Patch' -and $Body.datasourceName -eq 'n' }
-        Set-HubSpotDataSource -Id 1 -File ([System.IO.FileInfo]'C:\data.csv') | Out-Null
+        Set-HubSpotDataSource -Id 1 -File ([System.IO.FileInfo](Join-Path $TestDrive 'data.csv')) | Out-Null
         Should -Invoke Invoke-HubSpotRestMethod -ParameterFilter { $Method -eq 'Put' -and $Form.file -and -not $Form.ContainsKey('request') }
     }
 
