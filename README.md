@@ -42,7 +42,7 @@ Get-HubSpotTicket -Id 42 | Set-HubSpotTicket -Properties @{ hs_ticket_priority =
 Invoke-HubSpotRestMethod -Uri 'crm/objects/2026-09/contacts' -Query @{ limit = 100 } -Paginate
 ```
 
-See the [User Guide](docs/UserGuide.md) and the [command reference](docs/functions).
+See the [User Guide](https://github.com/insomniacc/PSHubspot/wiki/Authentication) and the [command reference](https://github.com/insomniacc/PSHubspot/wiki/Commands) in the [wiki](https://github.com/insomniacc/PSHubspot/wiki).
 
 ## Development
 
