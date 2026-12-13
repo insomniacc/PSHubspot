@@ -1,0 +1,5 @@
+# Holds live credentials, never commit it
+Development.ps1
+.vscode
+TestResults.xml
+wiki/
