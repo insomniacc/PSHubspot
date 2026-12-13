@@ -24,7 +24,7 @@ GUID = 'e264c0b4-fc36-4c45-ac2c-aab465201583'
 Author = 'Tom Piechota'
 
 # Company or vendor of this module
-CompanyName = 'Unknown'
+CompanyName = ''
 
 # Copyright statement for this module
 Copyright = '(c) Tom Piechota. All rights reserved.'
