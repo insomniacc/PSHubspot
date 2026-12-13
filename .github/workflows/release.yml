@@ -1,7 +1,7 @@
 name: Release
 
-# Runs on a push to main (changes arrive there through pull requests from next).
-# Runs the tests (pester.yml) first, then tags the commit with the module version, packages the module, publishes it to the PowerShell Gallery and creates a GitHub release.
+# Runs on a push to main (changes arrive there through pull requests from next, which must pass the tests in pester.yml to be merged).
+# Tags the commit with the module version, packages the module, publishes it to the PowerShell Gallery and creates a GitHub release.
 # Needs a PSGALLERY_API_KEY secret in a "psgallery" environment.
 on:
   push:
@@ -12,12 +12,8 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  test:
-    uses: ./.github/workflows/pester.yml
-
   release:
     name: Release
-    needs: test
     runs-on: windows-latest
     environment: psgallery
     permissions:
