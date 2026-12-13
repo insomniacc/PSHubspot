@@ -69,7 +69,7 @@ InModuleScope PSHubSpot { Describe 'CrmMisc' {
         Set-HubSpotObjectTag -ObjectTypeId 0-3 -TagId 4 -Color RED -Description '' | Out-Null
         Should -Invoke Invoke-HubSpotRestMethod -ParameterFilter { $Method -eq 'Patch' -and $Body.color -eq 'RED' -and $Body.ContainsKey('description') -and $null -eq $Body.description -and -not $Body.ContainsKey('name') -and -not $Body.ContainsKey('filterPipelineIds') }
         Set-HubSpotObjectTag -ObjectTypeId 0-3 -TagId 4 -Name n -Color RED -FilterBranch @{} -Replace | Out-Null
-        Should -Invoke Invoke-HubSpotRestMethod -ParameterFilter { $Method -eq 'Put' -and $Uri -eq 'crm/object-tags/2026-09/0-3/4' -and $Body.filterPipelineIds -is [array] }
+        Should -Invoke Invoke-HubSpotRestMethod -ParameterFilter { $Method -eq 'Put' -and $Uri -eq 'crm/object-tags/2026-09/0-3/4' -and $Body.filterPipelineIds -is [array] -and $Body.filterPipelineIds.Count -eq 0 }
     }
 
     It 'Creates an object tag with defaults' {

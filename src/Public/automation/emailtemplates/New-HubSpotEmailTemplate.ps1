@@ -7,7 +7,7 @@ function New-HubSpotEmailTemplate {
     .OUTPUTS
         PSCustomObject. The template.
     .EXAMPLE
-        New-HubSpotEmailTemplate -Name 'Intro' -Subject 'Hello {{contact.firstname}}' -Body '<p>Nice to meet you.</p>'
+        New-HubSpotEmailTemplate -Name 'Intro' -Subject 'Hello {{contact.firstname}}' -Body 'Nice to meet you.'
     .LINK
         https://developers.hubspot.com/docs/api-reference/latest/automation/email-templates/create-email-template
     #>

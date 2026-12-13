@@ -63,7 +63,7 @@ function Set-HubSpotObjectTag {
         if($Color){ $Body.color = $Color }
         if($FilterBranch){ $Body.filterBranch = $FilterBranch }
         if($PSBoundParameters.ContainsKey('Description')){ $Body.description = if($Description){ $Description }else{ $null } }
-        if($PSBoundParameters.ContainsKey('PipelineId') -or $Replace){ $Body.filterPipelineIds = @($PipelineId) }
+        if($PSBoundParameters.ContainsKey('PipelineId') -or $Replace){ $Body.filterPipelineIds = @($PipelineId | Where-Object { $_ }) }
         if($PSCmdlet.ShouldProcess("tag $TagId", $(if($Replace){ 'Replace' }else{ 'Update' }))){
             Invoke-HubSpotRestMethod -Uri "crm/object-tags/2026-09/$ObjectTypeId/$TagId" -Method $(if($Replace){ 'Put' }else{ 'Patch' }) -Body $Body
         }

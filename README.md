@@ -4,7 +4,7 @@
 
 A PowerShell module for the [HubSpot API](https://developers.hubspot.com/docs/api-reference/latest/overview), version **2026-09**.
 
-After building [PSSnow](https://github.com/insomniacc/PSSnow), I figured I'd follow the same structure, standard and similar mechanisms to build out a module for hubspot also.
+After building [PSSnow](https://github.com/insomniacc/PSSnow), I figured I'd follow the same structure, standard and similar mechanisms to build out a module for hubspot also.  
 
 - Works on Windows PowerShell 5.1 and PowerShell 7+ (Windows, Linux, macOS).
 - Authenticates with private app access tokens, service keys, OAuth apps (tokens renewed automatically) and developer API keys.
