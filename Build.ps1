@@ -103,6 +103,8 @@ if($Wiki){
     [void](New-Item $WikiPath -ItemType Directory)
     function Write-WikiPage([string]$Name, [string]$Text){
         $Text = $Text -replace '\]\((?:\.\./|docs/)?functions/([\w-]+)\.md\)', ']($1)' -replace '\]\(docs/UserGuide\.md#([\w-]+)\)', ']($1)'
+        #? The wiki is its own repo, so images in docs/ are linked from main
+        $Text = $Text -replace '\]\(docs/([^)]+\.(?:png|jpe?g|gif|svg))\)', '](https://raw.githubusercontent.com/insomniacc/PSHubspot/main/docs/$1)'
         [System.IO.File]::WriteAllText((Join-Path $WikiPath "$Name.md"), $Text.Trim() + "`n", [System.Text.UTF8Encoding]::new($false))
     }
 
